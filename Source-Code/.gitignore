@@ -1,0 +1,34 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+
+# Gradle / Android build outputs
+.gradle/
+*.iml
+.idea/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.keystore
+*.jks
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# C++ Backend binaries & runtime DB
+backend_cpp/*.exe
+backend_cpp/data/*.json
+
+# Environment & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
