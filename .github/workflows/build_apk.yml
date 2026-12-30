@@ -1,0 +1,62 @@
+name: Build CAPORA Release APK & Backend
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and test C++ backend
+        working-directory: Source-Code
+        run: |
+          g++ -std=c++17 -O2 -Ibackend_cpp/include backend_cpp/src/data/database_store.cpp backend_cpp/tests/test_backend.cpp -o backend_cpp/test_backend
+          ./backend_cpp/test_backend
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+
+      - name: Scaffold Android platform if missing & run tests
+        working-directory: Source-Code
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create --platforms=android --org=com.capora.app --project-name=capora .
+          fi
+          flutter pub get
+          flutter test
+
+      - name: Build Release APK
+        working-directory: Source-Code
+        run: flutter build apk --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: capora-release-apk
+          path: Source-Code/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: CAPORA v1.0.${{ github.run_number }}
+          files: Source-Code/build/app/outputs/flutter-apk/app-release.apk
+          generate_release_notes: true
