@@ -94,11 +94,11 @@ class _AdminPanelPageState extends State<AdminPanelPage> {
                               spacing: 8,
                               children: [
                                 OutlinedButton(
-                                  onPressed: () => shelters.updateOccupancy(s.id, (s.occupied - 10).clamp(0, s.capacity)),
+                                  onPressed: () => shelters.updateOccupancy(s.id, (s.occupied - 10).clamp(0, s.capacity).toInt()),
                                   child: const Text('-10 Occ'),
                                 ),
                                 OutlinedButton(
-                                  onPressed: () => shelters.updateOccupancy(s.id, (s.occupied + 10).clamp(0, s.capacity)),
+                                  onPressed: () => shelters.updateOccupancy(s.id, (s.occupied + 10).clamp(0, s.capacity).toInt()),
                                   child: const Text('+10 Occ'),
                                 ),
                                 OutlinedButton(

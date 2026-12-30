@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/shelter.dart';
@@ -35,10 +35,10 @@ class ShelterDetailPage extends StatelessWidget {
                   const Divider(height: 24),
                   _InfoRow(Icons.location_on_outlined, '${current.address}, ${current.district}'),
                   _InfoRow(Icons.people_outline, '${current.occupied} occupied of ${current.capacity}'),
-                  _InfoRow(Icons.bedroom_outlined, '${current.available} spaces available'),
+                  _InfoRow(Icons.bed_outlined, '${current.available} spaces available'),
                   _InfoRow(Icons.my_location, '${current.latitude.toStringAsFixed(4)}, ${current.longitude.toStringAsFixed(4)}'),
                   const SizedBox(height: 12),
-                  LinearProgressIndicator(value: (current.occupancyRate / 100).clamp(0, 1), minHeight: 10,
+                  LinearProgressIndicator(value: (current.occupancyRate / 100).clamp(0.0, 1.0).toDouble(), minHeight: 10,
                       backgroundColor: Colors.grey.shade200, valueColor: AlwaysStoppedAnimation(color)),
                   const SizedBox(height: 6),
                   Text('${current.occupancyRate.toStringAsFixed(1)}% capacity used', style: const TextStyle(fontSize: 12, color: Colors.grey)),
