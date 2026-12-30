@@ -1,4 +1,4 @@
-name: Build CAPORA Release APK & Backend
+name: Build CAPORA Release APK & Web App
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build:
@@ -30,28 +32,42 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.4'
           channel: stable
           cache: true
 
-      - name: Scaffold Android platform if missing & run tests
+      - name: Scaffold Android & Web platforms & Pub Get
         working-directory: Source-Code
         run: |
           if [ ! -d "android" ]; then
-            flutter create --platforms=android --org=com.capora.app --project-name=capora .
+            flutter create --platforms=android,web --org=com.capora.app --project-name=capora .
           fi
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
           flutter pub get
-          flutter test
+
+      - name: Run Flutter Tests
+        working-directory: Source-Code
+        run: flutter test
 
       - name: Build Release APK
         working-directory: Source-Code
         run: flutter build apk --release
+
+      - name: Build Web App
+        working-directory: Source-Code
+        run: |
+          flutter build web --release --base-href "/CAPORA.APP1/"
+          cp build/app/outputs/flutter-apk/app-release.apk build/web/capora-app.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: capora-release-apk
           path: Source-Code/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: Source-Code/build/web
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -60,3 +76,18 @@ jobs:
           name: CAPORA v1.0.${{ github.run_number }}
           files: Source-Code/build/app/outputs/flutter-apk/app-release.apk
           generate_release_notes: true
+
+  deploy_pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

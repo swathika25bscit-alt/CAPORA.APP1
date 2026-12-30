@@ -41,7 +41,7 @@ class ShelterCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: LinearProgressIndicator(
-                  value: (shelter.occupancyRate / 100).clamp(0, 1),
+                  value: (shelter.occupancyRate / 100).clamp(0.0, 1.0).toDouble(),
                   minHeight: 8,
                   backgroundColor: Colors.grey.shade200,
                   valueColor: AlwaysStoppedAnimation<Color>(_statusColor),

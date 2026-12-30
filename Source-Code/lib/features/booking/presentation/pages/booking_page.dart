@@ -71,7 +71,7 @@ class _BookingPageState extends State<BookingPage> {
           child: Column(
             children: [
               DropdownButtonFormField<String>(
-                initialValue: _shelterId,
+                value: _shelterId,
                 decoration: const InputDecoration(labelText: 'Shelter', prefixIcon: Icon(Icons.apartment_outlined)),
                 items: open.map((s) => DropdownMenuItem(
                   value: s.id,
