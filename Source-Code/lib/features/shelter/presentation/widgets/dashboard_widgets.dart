@@ -1,7 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../shelter/domain/entities/shelter.dart';
-import '../../shelter/presentation/widgets/shelter_card.dart';
+import '../../domain/entities/shelter.dart';
+import 'shelter_card.dart';
 
 class ShelterSummary extends StatelessWidget {
   final int totalCapacity;
